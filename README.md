@@ -301,6 +301,26 @@ folder as a custom skill in Claude, and keep `voxtools/` alongside so the skill 
 [ephtracy/voxel-model](https://github.com/ephtracy/voxel-model) (MIT, licence included). The skill
 summarises it and lists where real files differ from it.
 
+## Magic Mirror connector for Claude desktop
+
+[Magic Mirror](https://github.com/timkim/magic-mirror) is a voxel editor and renderer that opens
+MagicaVoxel `.vox` files. `magic-mirror/magic-mirror.mcpb` lets Claude desktop work on the scene that is
+open in it: read the scene, build and edit voxel models, arrange and animate objects, set materials and
+lights, open and import `.vox` files, and render a preview to check its work. Every change shows in Magic
+Mirror's History panel and can be undone there.
+
+To install it:
+
+1. Download `magic-mirror/magic-mirror.mcpb`.
+2. Double-click it, or drag it into the Claude desktop window, or in Claude desktop go to **Settings >
+   Extensions > Advanced settings > Install Extension…** and choose the file.
+3. Start Magic Mirror and make sure **Claude apps** is ticked in its History panel.
+
+It needs Magic Mirror 0.19.1 or later, running on the same computer as Claude desktop. The connector is a
+small script with no dependencies; it only talks to `127.0.0.1:8791` on your own machine. If Magic Mirror
+is closed, Claude is told so and nothing else happens. The file is built from the `connector/` folder of
+the Magic Mirror repository (`python3 connector/pack.py`), and this copy matches Magic Mirror 0.19.1.
+
 ## Notes
 
 - Tested with MagicaVoxel 0.99.7.
