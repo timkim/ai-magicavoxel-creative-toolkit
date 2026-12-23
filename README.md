@@ -319,7 +319,7 @@ To install it:
 It needs Magic Mirror 0.19.1 or later, running on the same computer as Claude desktop. The connector is a
 small script with no dependencies; it only talks to `127.0.0.1:8791` on your own machine. If Magic Mirror
 is closed, Claude is told so and nothing else happens. The file is built from the `connector/` folder of
-the Magic Mirror repository (`python3 connector/pack.py`), and this copy matches Magic Mirror 0.24.0.
+the Magic Mirror repository (`python3 connector/pack.py`), and this copy matches Magic Mirror 0.25.0.
 
 ## Notes
 
