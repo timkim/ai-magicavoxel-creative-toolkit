@@ -301,6 +301,19 @@ folder as a custom skill in Claude, and keep `voxtools/` alongside so the skill 
 [ephtracy/voxel-model](https://github.com/ephtracy/voxel-model) (MIT, licence included). The skill
 summarises it and lists where real files differ from it.
 
+Two more skills build on it:
+
+- `skills/vox-pond-template/`: start a new scene from a finished scene's look (render settings, lighting,
+  camera, layers and material palette) and swap in new content.
+- `skills/vox-legacy-anim-to-flipbook/`: convert an old scene animated by hiding and showing numbered copies
+  into native looping flipbooks.
+
+## Project context
+
+[`context/`](context/README.md) holds the notes, working rules, backlog and test checklist that Claude has
+built up on this work and on [Magic Mirror](https://github.com/timkim/magic-mirror), saved here so they
+aren't only inside a Claude account.
+
 ## Magic Mirror connector for Claude desktop
 
 [Magic Mirror](https://github.com/timkim/magic-mirror) is a voxel editor and renderer that opens
