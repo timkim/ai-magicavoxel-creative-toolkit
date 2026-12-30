@@ -1,6 +1,6 @@
 # Magic Mirror — test checklist
 
-> Exported from the working doc on 2026-12-27. The live copy is a Claude doc; this file is a snapshot.
+> Exported from the working doc on 2026-12-30. The live copy is a Claude doc; this file is a snapshot.
 
 Nov 30, 2026 · @Tim
 
@@ -24,6 +24,32 @@ Claude checked the HDR reopen in the app here and the farm folder with the autom
 | HDR missing | Rename the HDR file, reopen | Status bar names the missing file; sky falls back until you open one | Not tried |  |
 | Picking a new HDR | Open a scene with an HDR sky, pick a different HDR | Scene shows unsaved changes | Not tried |  |
 | Farm output folder | Run a farm job with an HDR sky | Job folder has frames, stats and job.json only; no scene.vox or sky.hdr | Not tried | Only the controller PC needs 0.18.2 |
+
+## 0.26.1 — Brush strokes keep up with the mouse
+
+Built and tested in the cloud with no window: the stroke logic is covered by automated tests (a drag fed in as mouse positions leaves an unbroken line), and all app and renderer tests pass. How it feels, the shorter delay and the speed on your graphics card have not been seen by anyone. The renderer did not change, so farm PCs can stay on 0.26.0.
+
+| Check | Steps | Expected | Result | Notes |
+| --- | --- | --- | --- | --- |
+| Quick erase | New scene, double-click the cube, Voxel brush size 1, Erase, drag quickly across the top | One unbroken line of removed voxels, no gaps, however fast | Not tried | Your report |
+| Beside MagicaVoxel | Do the same drag in MagicaVoxel and here | It feels as continuous and as quick to follow | Not tried | Say what still differs |
+| Quick Attach and Paint | Same drag with Attach, then Paint | An unbroken line each time; Attach adds one layer | Not tried |  |
+| One layer per stroke | Erase, scrub back and forth over the same place without letting go | Only the top layer goes; let go and drag again for the next | Not tried | Changed: it used to dig deeper where the mouse lingered. Change it if you want that back |
+| Start and end | Press on one voxel, flick, let go over another | Both the voxel pressed and the one let go over are changed | Not tried |  |
+| From off the model | Press beside the model, drag across it | The stroke starts where the pointer first meets the model | Not tried |  |
+| Big brush | Voxel brush size 16, round, 3D, drag quickly | A continuous trench, no stutter | Not tried |  |
+| Pattern brush | Ctrl+C a few voxels, Ctrl+V, drag across a face | Stamps all along the way | Not tried |  |
+| Select brush | Select (S), Brush, drag; then Ctrl + drag | Every voxel along the way is selected; Ctrl takes away along the way | Not tried | It used to keep only the last spot |
+| Box, Face, Geometry | Drag each out with Attach and Erase | The same shapes as before, following the pointer more closely | Not tried |  |
+| Transform | Select some voxels, Transform, drag: Move, Scale, Rotate | As before, following the pointer more closely | Not tried |  |
+| Mirror and Repeat along | Mirror X on, then Repeat along Z, drag quickly | Mirrored and repeated strokes with no gaps | Not tried |  |
+| Surface | Voxel brush, Surface, size 5, drag with Attach and Erase | One layer added or peeled along the way | Not tried |  |
+| Undo | Make one long stroke, Ctrl+Z | The whole stroke goes in one step | Not tried |  |
+| Big model | Resize the cube to 126, then 256, Fill, erase with a quick drag | Still smooth; note the fps in the status bar | Not tried | Measured here: under 1 ms a step, from about 40 ms at 126 |
+| Objects that overlap | Edit a floor that has objects standing in its box; erase and attach near them | The right voxels change; the other objects are untouched and still dimmed | Not tried | Strokes here go the older, slower way |
+| Orbit and moving objects | Right-drag to orbit; drag an object and a move arrow | Less delay than 0.26.0; no tearing or flicker | Not tried |  |
+| Rings, lights, clicks | Click and drag a rotate ring and a light; single-click voxels with each tool | All as before | Not tried |  |
+| Render view | Switch to Render, let it run | Samples per second about as before | Not tried | The shorter delay is only on in the Model view |
 
 ## 0.26.0 — Style and finishing
 

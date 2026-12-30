@@ -4,9 +4,9 @@ As of 2026-12-30. Update this file when a chat ends with work in flight.
 
 ## Versions
 
-- Magic Mirror **0.26.0**, Magic Prism **0.6.0**. `main` is green in CI (Linux and Windows).
+- Magic Mirror **0.26.1** (in a pull request, not yet on `main`), Magic Prism **0.6.0**. `main` is 0.26.0, green in CI (Linux and Windows).
 - Latest published installer: **v0.26.0**.
-- The Claude connector in this repository (`magic-mirror/magic-mirror.mcpb`) is the 0.26.0 build, with 42 tools.
+- The Claude connector in this repository (`magic-mirror/magic-mirror.mcpb`) is the 0.26.1 build, with 42 tools.
 
 ## What needs Tim at his PC
 
@@ -18,6 +18,9 @@ to 0.26.0 has run on a real graphics card. The test checklist has a section per 
 - **0.25.0:** transparent background, shadow catcher, passes, per-object render flags.
 - **0.26.0:** grid lines, outlines, toon, pixel art, white balance, lens, grain, LUT. Check early that MagicaVoxel
   opens a `.vox` that carries a LUT (up to 216 KB of text in the file).
+- **0.26.1 brush strokes:** Tim found dragging the Voxel brush left gaps and felt slower than MagicaVoxel. Strokes
+  now follow the mouse's whole path, Erase takes one layer per stroke, and the Model view shows frames with less
+  delay. Whether it now feels like MagicaVoxel is his to judge at the window.
 - **Farm:** every farm PC needs 0.26.0, and its clone needs `git fetch` then `git reset --hard origin/main`
   because the history was rewritten on 2026-12-18.
 - Speed of Clay, Marching cubes, Outlines and Toon on a large scene.
