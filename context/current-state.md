@@ -1,12 +1,12 @@
 # Where things stand
 
-As of 2026-12-30. Update this file when a chat ends with work in flight.
+As of 2027-01-01. Update this file when a chat ends with work in flight.
 
 ## Versions
 
-- Magic Mirror **0.26.1**, Magic Prism **0.6.0**, on `main`.
+- Magic Mirror **0.26.2**, Magic Prism **0.6.0**, on `main`.
 - Latest published installer: **v0.26.0**.
-- The Claude connector in this repository (`magic-mirror/magic-mirror.mcpb`) is the 0.26.1 build, with 42 tools.
+- The Claude connector in this repository (`magic-mirror/magic-mirror.mcpb`) is the 0.26.2 build, with 42 tools.
 
 ## What needs Tim at his PC
 
@@ -21,11 +21,16 @@ to 0.26.0 has run on a real graphics card. The test checklist has a section per 
 - **0.26.1 brush strokes:** Tim found dragging the Voxel brush left gaps and felt slower than MagicaVoxel. Strokes
   now follow the mouse's whole path, Erase takes one layer per stroke, and the Model view shows frames with less
   delay. Whether it now feels like MagicaVoxel is his to judge at the window.
+- **0.26.2 ffmpeg note:** when ffmpeg is missing, the Output section and the farm panel show how to install it
+  (`winget install ffmpeg`, with a Copy button). Never seen on a screen or run on Windows.
 - **Farm:** every farm PC needs 0.26.0, and its clone needs `git fetch` then `git reset --hard origin/main`
   because the history was rewritten on 2026-12-18.
 - Speed of Clay, Marching cubes, Outlines and Toon on a large scene.
 
 ## Open decisions and known gaps
+
+- Decided by Tim on 2027-01-01: ffmpeg stays a separate install. Magic Mirror does not bundle or download it
+  (that keeps ffmpeg's GPL licence away from the app); it only tells people how to install it.
 
 - Orthographic view with fog on still measures from the orbit distance (left alone on purpose in 0.22.4).
 - The path tracer does not compile on DirectX 12 with the older shader compiler (seen on GitHub's software

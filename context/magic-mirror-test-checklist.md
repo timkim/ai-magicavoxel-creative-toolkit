@@ -1,6 +1,6 @@
 # Magic Mirror — test checklist
 
-> Exported from the working doc on 2026-12-30. The live copy is a Claude doc; this file is a snapshot.
+> Exported from the working doc on 2027-01-01. The live copy is a Claude doc; this file is a snapshot.
 
 Nov 30, 2026 · @Tim
 
@@ -24,6 +24,19 @@ Claude checked the HDR reopen in the app here and the farm folder with the autom
 | HDR missing | Rename the HDR file, reopen | Status bar names the missing file; sky falls back until you open one | Not tried |  |
 | Picking a new HDR | Open a scene with an HDR sky, pick a different HDR | Scene shows unsaved changes | Not tried |  |
 | Farm output folder | Run a farm job with an HDR sky | Job folder has frames, stats and job.json only; no scene.vox or sky.hdr | Not tried | Only the controller PC needs 0.18.2 |
+
+## 0.26.2 — How to get ffmpeg when it's missing
+
+Built and tested in the cloud with no window, on Linux, where ffmpeg is installed: the automated tests pass and videos are made as before. The note itself has not been seen by anyone, and nothing here has run on Windows: how it looks, whether it fits the panel, the Copy button and the winget command are all yours to check. ffmpeg stays your own install; Magic Mirror does not ship it. The renderer did not change, so farm PCs can stay on 0.26.0.
+
+| Check | Steps | Expected | Result | Notes |
+| --- | --- | --- | --- | --- |
+| With ffmpeg installed | On a PC that has ffmpeg, open a scene and open the Output section and the farm panel | No note about ffmpeg in either place | Not tried |  |
+| Videos as before | Same PC: Render animation on a short range | Frames and an MP4, as in 0.26.1 | Not tried |  |
+| Note without ffmpeg | On a PC without ffmpeg (or rename ffmpeg.exe for a moment), open the Output section and the farm panel | A small grey note under the export size and under Start the farm: you get the frames, not the MP4, with `winget install ffmpeg` and a Copy button. It wraps and does not widen the panel | Not tried | Never seen on a screen |
+| Copy | Click Copy, paste into PowerShell | `winget install ffmpeg` is pasted | Not tried |  |
+| Message after a render | Without ffmpeg, Render animation on a short range | Frames are saved; the message ends with: no video, run "winget install ffmpeg" in PowerShell, then restart Magic Mirror | Not tried | The farm log says the same when a job finishes |
+| After installing | Run the command, restart Magic Mirror, render again | The note is gone and the MP4 is made | Not tried | The app must be restarted to see a new install |
 
 ## 0.26.1 — Brush strokes keep up with the mouse
 
