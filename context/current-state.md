@@ -5,7 +5,7 @@ As of 2027-01-01. Update this file when a chat ends with work in flight.
 ## Versions
 
 - Magic Mirror **0.26.2**, Magic Prism **0.6.0**, on `main`.
-- Latest published installer: **v0.26.0**.
+- Latest published installer: **v0.26.2**.
 - The Claude connector in this repository (`magic-mirror/magic-mirror.mcpb`) is the 0.26.2 build, with 42 tools.
 
 ## What needs Tim at his PC
